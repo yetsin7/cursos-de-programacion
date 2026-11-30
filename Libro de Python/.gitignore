@@ -1,0 +1,84 @@
+# Entornos virtuales
+venv/
+env/
+.env/
+.venv/
+
+# Variables de entorno
+.env
+*.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# Archivos generados por los scripts de ejemplo (NO excluye la BD de la Biblia)
+*.db
+*.sqlite
+# *.sqlite3  ← comentado: la BD biblia_rv60.sqlite3 SÍ debe incluirse en el repo
+tareas.json
+usuarios.json
+productos.csv
+
+# Excluir SQLite3 generados por ejercicios, pero NO la Biblia
+16-bases-de-datos/*.sqlite3
+21-fastapi/*.sqlite3
+29-proyecto-biblia/*.sqlite3
+
+# Imágenes generadas por los scripts de Data Science
+*.png
+*.jpg
+!datos/*.png
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+
+# Distribución / empaquetado
+dist/
+build/
+*.egg-info/
+
+# ─── Flutter ──────────────────────────────────────────────────────────────────
+# Dart/Flutter build artifacts
+aprendiendo-flutter/**/build/
+aprendiendo-flutter/**/.dart_tool/
+aprendiendo-flutter/**/.flutter-plugins
+aprendiendo-flutter/**/.flutter-plugins-dependencies
+aprendiendo-flutter/**/.packages
+aprendiendo-flutter/**/pubspec.lock
+# Solo mantener una copia de la BD (en datos/) — excluir la del assets del app
+aprendiendo-flutter/29-app-biblia-flutter/biblia_flutter/assets/biblia_rv60.sqlite3
+
+# ─── JavaScript / Node.js ─────────────────────────────────────────────────────
+node_modules/
+aprendiendo-javascript/**/node_modules/
+aprendiendo-javascript/**/.env
+aprendiendo-javascript/**/package-lock.json
+# BD de ejercicios SQLite generadas en runtime
+aprendiendo-javascript/28-proyecto-final-node/notas.db
+aprendiendo-javascript/24-bases-de-datos-node/mi.db
+aprendiendo-javascript/24-bases-de-datos-node/notas.db
+# Archivos generados por el gestor de tareas
+aprendiendo-javascript/11-proyecto-final-basico/tareas.json
+# Build de Vite
+aprendiendo-javascript/**/dist/

@@ -1,0 +1,8 @@
+# =============================================================================
+# config.toml — opciones de Mi Biblia en Python
+# Las variables de entorno BIBLIA_* tienen prioridad sobre este archivo.
+# =============================================================================
+[biblia]
+nivel_log = "INFO"            # DEBUG | INFO | WARNING | ERROR | CRITICAL
+max_resultados = 15
+# archivo_log = "logs/biblia.log"

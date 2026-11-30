@@ -1,0 +1,9 @@
+# Entornos virtuales: NUNCA se suben al repositorio (se recrean con requirements.txt)
+.venv/
+venv/
+env/
+# Archivos generados por Python
+__pycache__/
+*.pyc
+# Datos personales de quien usa el programa
+datos_usuario/

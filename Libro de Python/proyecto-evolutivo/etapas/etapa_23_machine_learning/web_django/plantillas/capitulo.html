@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}{{ libro }} {{ capitulo }}{% endblock %}
+{% block contenido %}
+  <h2>{{ libro }} {{ capitulo }}</h2>
+  {% for v in versiculos %}
+    <p class="v"><span class="n">{{ v.numero }}</span> {{ v.texto }}</p>
+  {% endfor %}
+  <p>
+    {% if anterior %}<a href="{% url 'leer' libro anterior %}">← Capítulo {{ anterior }}</a>{% endif %}
+    <a href="{% url 'leer' libro siguiente %}">Capítulo {{ siguiente }} →</a>
+  </p>
+{% endblock %}

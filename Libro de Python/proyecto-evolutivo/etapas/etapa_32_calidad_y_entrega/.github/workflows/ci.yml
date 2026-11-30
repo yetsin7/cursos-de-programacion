@@ -1,0 +1,33 @@
+# =============================================================================
+# Integración continua (CI): GitHub ejecuta tus pruebas automáticamente en cada push y pull request.
+# (Este archivo vive en la raíz de TU repositorio: .github/workflows/ci.yml)
+# =============================================================================
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]       # prueba en varias versiones de Python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Instalar
+        run: pip install -e ".[dev]" ruff
+      - name: Estilo y errores comunes (ruff)
+        run: ruff check .
+      - name: Pruebas
+        # La base de la Biblia no está dentro de este proyecto: ajusta la ruta a donde la tengas en tu repo.
+        env:
+          BIBLIA_BD: ${{ github.workspace }}/datos/biblia_rv60.sqlite3
+        run: pytest -q

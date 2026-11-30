@@ -1,0 +1,4 @@
+# Dependencias del proyecto. Instalar con:   pip install -r requirements.txt
+rich>=13.0              # opcional: versículos en recuadros
+beautifulsoup4>=4.12    # Etapa 17: analizar HTML
+requests>=2.31          # Etapa 17: descargar páginas

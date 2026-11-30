@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Buscar «{{ texto }}»{% endblock %}
+{% block contenido %}
+  {% if mensaje %}<p>{{ mensaje }}</p>{% endif %}
+  {% if texto and not mensaje %}<h2>{{ total }} resultado(s) para «{{ texto }}»</h2>{% endif %}
+  {% for v in resultados %}
+    <p class="v"><a href="{% url 'leer' v.libro v.capitulo %}"><strong>{{ v.referencia }}</strong></a> — {{ v.texto }}</p>
+  {% endfor %}
+  {% if total > 50 %}<p>… mostrando los primeros 50.</p>{% endif %}
+{% endblock %}

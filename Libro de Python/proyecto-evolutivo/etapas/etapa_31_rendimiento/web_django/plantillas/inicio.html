@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenido %}
+  <h2>Versículo del día</h2>
+  <blockquote>{{ versiculo.texto }}<br><strong>— {{ versiculo.referencia }}</strong></blockquote>
+  <h2>Libros</h2>
+  <p class="libros">
+    {% for libro in libros %}<a href="{% url 'leer' libro 1 %}">{{ libro }}</a>{% endfor %}
+  </p>
+{% endblock %}

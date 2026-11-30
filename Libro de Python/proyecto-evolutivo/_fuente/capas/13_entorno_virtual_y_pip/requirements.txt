@@ -1,0 +1,3 @@
+# Dependencias del proyecto. Instalar con:   pip install -r requirements.txt
+# (Todas son OPCIONALES en esta etapa: el programa funciona sin ellas.)
+rich>=13.0

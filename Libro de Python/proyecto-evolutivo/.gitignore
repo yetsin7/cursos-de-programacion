@@ -1,0 +1,11 @@
+# Archivos que genera Python o quien ejecuta los programas (no son parte del curso)
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+datos_usuario/
+exportaciones/
+respaldos/
+logs/

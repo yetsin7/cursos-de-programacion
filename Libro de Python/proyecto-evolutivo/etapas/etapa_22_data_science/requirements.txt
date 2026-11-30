@@ -1,0 +1,11 @@
+# Dependencias del proyecto. Instalar con:   pip install -r requirements.txt
+rich>=13.0              # opcional: versículos en recuadros
+beautifulsoup4>=4.12    # Etapa 17: analizar HTML
+requests>=2.31          # Etapa 17-19: descargar páginas / cliente de la API
+django>=5.0             # Etapa 20: sitio web
+fastapi>=0.110          # Etapa 21: API moderna
+uvicorn>=0.29           # Etapa 21: servidor para FastAPI
+httpx>=0.27             # Etapa 21: lo usa el cliente de pruebas de FastAPI
+pandas>=2.2          # Etapa 22: análisis de datos
+matplotlib>=3.8      # Etapa 22: gráficos
+numpy>=1.26          # Etapa 22: cálculo numérico

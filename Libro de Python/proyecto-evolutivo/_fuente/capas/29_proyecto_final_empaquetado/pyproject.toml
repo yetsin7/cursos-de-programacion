@@ -1,0 +1,37 @@
+# =============================================================================
+# pyproject.toml — la ficha técnica de "Mi Biblia en Python"
+# =============================================================================
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mi-biblia-python"
+dynamic = ["version"]                       # la versión se lee de biblia/__init__.py (una sola fuente)
+description = "Programa de lectura bíblica construido paso a paso para aprender Python"
+readme = "README.md"
+requires-python = ">=3.11"                  # usamos tomllib (3.11+)
+dependencies = []                           # el núcleo funciona SOLO con la biblioteca estándar
+keywords = ["biblia", "aprender-python", "educativo"]
+
+# Extras: se instalan con  pip install ".[nombre]"  (cada etapa avanzada trae los suyos)
+[project.optional-dependencies]
+bonito  = ["rich>=13.0"]
+datos   = ["beautifulsoup4>=4.12", "requests>=2.31"]
+web     = ["django>=5.0", "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+ciencia = ["pandas>=2.2", "matplotlib>=3.8", "numpy>=1.26", "scikit-learn>=1.4"]
+ia      = ["anthropic>=0.40"]
+dev     = ["pytest>=8.0"]
+todo    = ["mi-biblia-python[bonito,datos,web,ciencia,dev]"]
+
+[project.scripts]
+biblia = "biblia.cli:main"                  # crea el comando `biblia` en tu terminal
+
+[tool.setuptools.dynamic]
+version = {attr = "biblia.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["biblia*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+# Datos personales y archivos generados por el programa
+datos_usuario/
+exportaciones/
+respaldos/

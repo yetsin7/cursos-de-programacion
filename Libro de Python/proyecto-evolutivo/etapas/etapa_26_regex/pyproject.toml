@@ -1,0 +1,23 @@
+# pyproject.toml: la "ficha técnica" moderna de un proyecto Python.
+[project]
+name = "mi-biblia-python"
+dynamic = ["version"]                    # la versión se lee de biblia/__init__.py
+description = "Programa de lectura bíblica que se construye paso a paso para aprender Python"
+requires-python = ">=3.10"
+dependencies = []                       # el programa base no necesita nada externo
+
+[project.optional-dependencies]
+bonito = ["rich>=13.0"]                 # pip install ".[bonito]"
+
+[project.scripts]
+biblia = "biblia.cli:main"              # crea el comando `biblia` al instalar el proyecto
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["biblia"]
+
+[tool.setuptools.dynamic]
+version = {attr = "biblia.__version__"}
